@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hidralerta - alertas meteorológicos para todos</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,11 +24,13 @@
 
 <div id="app" hidden>
   <header class="top"><div class="wrap">
-    <span class="logo">Hidralerta</span>
+    <span class="logo"><i aria-hidden="true">💧</i>Hidralerta</span>
     <nav aria-label="Principal"><a href="#inicio">Início</a><a href="#alertas">Alertas</a><a href="#dicas">Dicas</a><a href="#sobre">Sobre</a></nav>
-    <span><button class="sz" id="menos" aria-label="Diminuir texto">A-</button> <button class="sz" id="mais" aria-label="Aumentar texto">A+</button></span>
-    <span class="badge" id="badge"></span>
-    <button class="link" id="trocar">Trocar perfil</button>
+    <div class="tools">
+      <span class="sizes"><button class="sz" id="menos" aria-label="Diminuir texto">A-</button><button class="sz" id="mais" aria-label="Aumentar texto">A+</button></span>
+      <span class="badge" id="badge"></span>
+      <button class="link" id="trocar">Trocar perfil</button>
+    </div>
   </div></header>
 
   <main>
