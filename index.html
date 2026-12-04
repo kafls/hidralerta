@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidralerta - alertas meteorológicos para todos</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#alertas">Ir para o emissor de alertas</a>
+
+<div id="welcome">
+  <div class="wrap">
+    <h1>Hidralerta</h1>
+    <p>Alertas de chuva intensa, enchente, tempestade e deslizamento que se adaptam a você. Como você prefere receber os avisos?</p>
+    <div class="profiles">
+      <button class="profile" data-p="visual"><span class="ico" aria-hidden="true">👁️</span><strong>Deficiência visual</strong><span class="d">Sirene alta e voz lendo o alerta</span></button>
+      <button class="profile" data-p="auditiva"><span class="ico" aria-hidden="true">👂</span><strong>Deficiência auditiva</strong><span class="d">Luz piscando, texto grande e vibração</span></button>
+      <button class="profile" data-p="nenhuma"><span class="ico" aria-hidden="true">🙂</span><strong>Sem deficiência</strong><span class="d">Aviso padrão com som curto e texto</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <span class="logo">Hidralerta</span>
+    <nav aria-label="Principal"><a href="#inicio">Início</a><a href="#alertas">Alertas</a><a href="#dicas">Dicas</a><a href="#sobre">Sobre</a></nav>
+    <span><button class="sz" id="menos" aria-label="Diminuir texto">A-</button> <button class="sz" id="mais" aria-label="Aumentar texto">A+</button></span>
+    <span class="badge" id="badge"></span>
+    <button class="link" id="trocar">Trocar perfil</button>
+  </div></header>
+
+  <main>
+    <section id="inicio" tabindex="-1"><div class="wrap">
+      <h1>Aviso a tempo, do jeito que você percebe</h1>
+      <p class="lead">O Hidralerta adapta a tela e o tipo de aviso ao seu perfil, para que ninguém fique sem saber de um risco de chuva forte, enchente, tempestade ou deslizamento.</p>
+      <p class="sim">Protótipo escolar. Os alertas são simulações e não avisos reais.</p>
+      <div class="cols">
+        <div><h3>👁️ Deficiência visual</h3><p>Sirene de alta prioridade e voz que lê o alerta e se repete até você parar. Texto grande, botões maiores e atalhos de teclado.</p></div>
+        <div><h3>👂 Deficiência auditiva</h3><p>Luz piscando em alto contraste, alerta grande em texto, vibração do celular e painel de status sempre visível.</p></div>
+        <div><h3>🙂 Sem deficiência</h3><p>Aviso com bipes curtos, cor da gravidade e texto claro.</p></div>
+      </div>
+      <p id="status" role="status" aria-live="polite">Nenhum alerta ativo.</p>
+      <p id="conexao" style="font-size:1rem;margin:.5rem 0 0"></p>
+    </div></section>
+
+    <section id="alertas" class="alt"><div class="wrap">
+      <h2>Emitir alerta</h2>
+      <p>Escolha o tipo, a gravidade e o local. O alerta chega no formato do seu perfil.</p>
+      <form id="form">
+        <div><label for="tipo">Tipo de alerta</label><select id="tipo"></select></div>
+        <div><label for="sev">Gravidade</label><select id="sev"></select></div>
+        <div><label for="local">Local (opcional)</label><input type="text" id="local" placeholder="Ex.: Centro"></div>
+        <div><label for="msg">Mensagem (opcional)</label><input type="text" id="msg" placeholder="Usa a mensagem padrão se vazio"></div>
+        <div class="so-som"><label for="vol">Volume da sirene</label><input type="range" id="vol" min="0.3" max="1" step="0.1" value="1"></div>
+        <div class="chk so-auditiva"><label><input type="checkbox" id="luz" checked> Luz piscando</label></div>
+        <div class="chk"><label><input type="checkbox" id="receber" checked> Receber alertas de outros aparelhos</label></div>
+        <button id="emitir" type="submit">Emitir alerta</button>
+        <p class="hint so-visual">Atalhos: aperte 1 chuva, 2 enchente, 3 tempestade ou 4 deslizamento. Esc para parar o alerta.</p>
+        <p class="hint so-auditiva">Se a luz piscando incomodar, desmarque a opção. O alerta continua em texto grande e com vibração.</p>
+      </form>
+      <h3 style="margin-top:2rem">Alertas emitidos</h3>
+      <ul id="hist"><li>Nenhum alerta emitido ainda.</li></ul>
+    </div></section>
+
+    <section id="dicas"><div class="wrap">
+      <h2>Dicas de segurança</h2>
+      <button class="ouvir so-visual" id="ouvir">Ouvir as dicas em voz alta</button>
+      <div id="dicas-txt">
+        <div id="dicas-lista"></div>
+        <p>Em emergência real, ligue para a Defesa Civil (199) ou para os Bombeiros (193).</p>
+      </div>
+    </div></section>
+
+    <section id="sobre" class="alt"><div class="wrap">
+      <h2>Sobre o projeto</h2>
+      <p>O Hidralerta é um projeto escolar sobre acessibilidade universal: todos devem receber o aviso de emergência, mesmo quem não enxerga ou não escuta.</p>
+      <ul>
+        <li><strong>Gravidade:</strong> Atenção, Alerta e Emergência mudam a velocidade da sirene, o ritmo da luz e o tamanho da vibração.</li>
+        <li><strong>Segurança:</strong> a luz pisca menos de 3 vezes por segundo e pode ser desligada.</li>
+        <li><strong>Limites:</strong> a vibração só funciona em alguns celulares Android, e a voz depende de o aparelho ter voz em português.</li>
+      </ul>
+    </div></section>
+  </main>
+  <footer><div class="wrap">Hidralerta, projeto escolar. Alertas simulados.</div></footer>
+</div>
+
+<div id="overlay" role="alertdialog" aria-modal="true" aria-labelledby="ot" aria-describedby="om" hidden>
+  <div>
+    <p class="tag" id="on"></p>
+    <h2><span id="oi" aria-hidden="true"></span> <span id="ot"></span></h2>
+    <p id="om"></p>
+    <button id="stop">Parar alerta</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

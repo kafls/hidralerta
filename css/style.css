@@ -1,0 +1,74 @@
+:root{--navy:#0B2A4A;--blue:#1565C0;--sky:#DCEBFA;--pale:#F3F8FD;--amber:#FFC400}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-size:1.125rem;line-height:1.6;color:var(--navy);background:var(--pale)}
+[hidden]{display:none!important}
+h1,h2,h3{line-height:1.2;margin:0 0 .6em}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);box-shadow:0 0 0 6px var(--amber)}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:.5rem;top:.5rem;background:#fff;padding:.5rem;z-index:99}
+
+/* Escolha do perfil */
+#welcome{min-height:100vh;background:var(--navy);color:#fff;display:flex;align-items:center;padding:2rem 0}
+#welcome h1{font-size:clamp(2.6rem,8vw,4.5rem);letter-spacing:-.02em}
+#welcome p{max-width:48ch;color:#cfe3f8}
+.profiles{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:2rem}
+.profile{background:#fff;color:var(--navy);border:0;border-radius:16px;padding:1.5rem;text-align:left;min-height:190px}
+.profile:hover{background:var(--sky)}
+.profile .ico{font-size:2.4rem;display:block}
+.profile strong{display:block;font-size:1.3rem;margin:.4rem 0 .2rem}
+.profile .d{font-size:1rem}
+
+/* Cabeçalho */
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;padding-top:.6rem;padding-bottom:.6rem}
+.logo{font-weight:700;font-size:1.4rem;margin-right:auto}
+nav a{color:#fff;margin-right:.9rem}
+.badge{background:var(--blue);border-radius:999px;padding:.2rem .8rem;font-size:.95rem}
+.link{background:none;border:0;color:#fff;text-decoration:underline;padding:.3rem}
+.sz{background:#fff;color:var(--navy);border:0;border-radius:6px;padding:.1rem .6rem;font-weight:700}
+
+/* Conteúdo */
+section{padding:2.8rem 0}
+section.alt{background:var(--sky)}
+.lead{font-size:1.25rem;max-width:55ch}
+.sim{background:#fff;border-left:6px solid var(--blue);padding:.8rem 1rem;max-width:60ch}
+.cols{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1.5rem}
+.cols>div{background:#fff;border-radius:12px;padding:1rem 1.2rem}
+.cols h3{font-size:1.15rem}
+.cols p{margin:0;font-size:1rem}
+#status{background:var(--navy);color:#fff;border-radius:10px;padding:.7rem 1rem;margin:1rem 0 0}
+form{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:#fff;border-radius:14px;padding:1.3rem;margin-top:1.2rem}
+label{display:block;font-weight:700;font-size:1rem}
+select,input[type=text]{width:100%;padding:.6rem;border:2px solid var(--navy);border-radius:8px;background:#fff;color:var(--navy);margin-top:.25rem}
+input[type=range]{width:100%}
+.chk label{display:flex;gap:.6rem;align-items:center}
+.chk input{width:1.4rem;height:1.4rem}
+#emitir{grid-column:1/-1;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:1rem;font-weight:700;font-size:1.25rem;min-height:64px}
+#emitir:hover{background:var(--navy)}
+.hint{font-size:1rem;grid-column:1/-1;margin:0}
+#hist{list-style:none;margin:.6rem 0 0;padding:0}
+#hist li{background:#fff;border-left:8px solid var(--blue);border-radius:8px;padding:.5rem .9rem;margin-bottom:.5rem}
+details{background:#fff;border-radius:10px;margin-bottom:.8rem;padding:.8rem 1rem}
+summary{font-weight:700;cursor:pointer}
+details ul{margin:.6rem 0 0}
+.ouvir{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:.5rem 1rem;margin:0 0 1rem}
+footer{background:var(--navy);color:#cfe3f8;padding:1.5rem 0;font-size:1rem}
+
+/* O que aparece em cada perfil */
+.so-visual,.so-auditiva,.so-padrao{display:none}
+body[data-perfil=visual] .so-visual,body[data-perfil=auditiva] .so-auditiva,body[data-perfil=nenhuma] .so-padrao{display:block}
+body[data-perfil=auditiva] .so-som{display:none}
+body[data-perfil=visual] button,body[data-perfil=visual] select,body[data-perfil=visual] input[type=text]{min-height:60px}
+body[data-perfil=visual] a{text-decoration:underline}
+body[data-perfil=auditiva] #status{font-size:1.3rem;border:4px solid var(--amber)}
+
+/* Alerta em tela cheia */
+#overlay{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;border-top:2.2rem solid var(--amber);display:flex;align-items:center;justify-content:center;text-align:center;padding:1.5rem}
+#overlay.on{background:#fff;color:var(--navy)}
+#overlay h2{font-size:clamp(2.4rem,9vw,5rem);margin-bottom:.2em}
+#overlay p{margin:0 auto 1.2rem;max-width:30ch;font-size:clamp(1.3rem,4vw,2rem)}
+#overlay .tag{font-size:1.1rem;font-weight:700}
+#stop{background:var(--amber);color:var(--navy);border:3px solid var(--navy);border-radius:12px;padding:.9rem 2rem;font-weight:700;font-size:1.4rem}
